@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 
@@ -43,7 +44,12 @@ TEMPLATES = []
 
 WSGI_APPLICATION = "rainwatch.wsgi.application"
 
-if os.environ.get("PGDATABASE"):
+database_url = os.environ.get("DATABASE_URL")
+if database_url:
+    DATABASES = {
+        "default": dj_database_url.parse(database_url, conn_max_age=600)
+    }
+elif os.environ.get("PGDATABASE"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -55,6 +61,11 @@ if os.environ.get("PGDATABASE"):
             "CONN_MAX_AGE": 600,
         }
     }
+elif os.environ.get("RAILWAY_ENVIRONMENT"):
+    raise ImproperlyConfigured(
+        "Set DATABASE_URL or the PGDATABASE, PGUSER, PGPASSWORD, PGHOST, "
+        "and PGPORT variables in Railway."
+    )
 else:
     DATABASES = {
         "default": {

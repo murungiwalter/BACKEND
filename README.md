@@ -12,7 +12,13 @@ Django API for the Arduino Uno + ESP8266 rain detector. The project root is this
 
 1. Push this folder to the `murungiwalter/BACKEND` GitHub repository.
 2. In Railway, create a project and deploy from that GitHub repository.
-3. Add a PostgreSQL service to the Railway project. In the backend service's Variables, reference the PostgreSQL service variables:
+3. Add a PostgreSQL service to the Railway project. In the backend service's Variables, reference its connection string:
+
+   ```text
+   DATABASE_URL=${{Postgres.DATABASE_URL}}
+   ```
+
+   Alternatively, reference the separate PostgreSQL variables:
 
    ```text
    PGDATABASE=${{Postgres.PGDATABASE}}
@@ -22,7 +28,7 @@ Django API for the Arduino Uno + ESP8266 rain detector. The project root is this
    PGPORT=${{Postgres.PGPORT}}
    ```
 
-   If your PostgreSQL service has a different name, replace `Postgres` with that service name.
+   If your PostgreSQL service has a different name, replace `Postgres` with that service name. The app refuses to start on Railway without PostgreSQL configuration instead of silently using temporary SQLite.
 4. Add these backend service variables:
 
    ```text

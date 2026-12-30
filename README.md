@@ -33,7 +33,11 @@ Django API for the Arduino Uno + ESP8266 rain detector. The project root is this
    ```
 
    Set `DJANGO_CORS_ALLOWED_ORIGINS` to the full frontend origin, including `https://`, for example `https://your-frontend.up.railway.app`. Keep the device token private and send it only from the ESP8266. Railway's public domain is added to `ALLOWED_HOSTS` automatically.
-5. Generate a public domain for the backend service in Railway's Networking settings. The deployment runs migrations before starting Gunicorn and checks `/api/status/` for health.
+5. Generate a public domain for the backend service in Railway's Networking settings. The start command runs `python manage.py migrate --noinput` before Gunicorn and checks `/api/status/` for health. If you override the start command in Railway's dashboard, use:
+
+   ```bash
+   python manage.py migrate --noinput && gunicorn rainwatch.wsgi:application --bind 0.0.0.0:$PORT --access-logfile - --error-logfile -
+   ```
 6. Configure the React frontend's `VITE_API_BASE_URL` to the generated backend URL, such as `https://your-backend.up.railway.app`.
 
 SQLite is used only for local development. Railway deployments should use the PostgreSQL service so readings persist across deployments.

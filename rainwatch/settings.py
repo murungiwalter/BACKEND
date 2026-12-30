@@ -90,6 +90,8 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+if "https://murungiwalter.github.io" not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append("https://murungiwalter.github.io")
 
 DEVICE_API_TOKEN = os.environ.get("DEVICE_API_TOKEN", "")
 if os.environ.get("RAILWAY_ENVIRONMENT") and not DEVICE_API_TOKEN:

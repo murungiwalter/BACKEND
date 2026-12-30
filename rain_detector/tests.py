@@ -7,6 +7,17 @@ from .models import RainReading
 
 
 class RainApiTests(TestCase):
+    def test_status_allows_github_pages_origin(self):
+        response = self.client.get(
+            reverse("rain-status"),
+            HTTP_ORIGIN="https://murungiwalter.github.io",
+        )
+
+        self.assertEqual(
+            response.headers["Access-Control-Allow-Origin"],
+            "https://murungiwalter.github.io",
+        )
+
     def test_status_is_well_formed_when_no_readings_exist(self):
         response = self.client.get(reverse("rain-status"))
 

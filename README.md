@@ -35,10 +35,10 @@ Django API for the Arduino Uno + ESP8266 rain detector. The project root is this
    DJANGO_SECRET_KEY=<a-long-random-secret>
    DJANGO_DEBUG=False
    DEVICE_API_TOKEN=<a-long-random-device-token>
-   DJANGO_CORS_ALLOWED_ORIGINS=<your-frontend-origin>
+   DJANGO_CORS_ALLOWED_ORIGINS=https://murungiwalter.github.io
    ```
 
-   Set `DJANGO_CORS_ALLOWED_ORIGINS` to the full frontend origin, including `https://`, for example `https://your-frontend.up.railway.app`. Keep the device token private and send it only from the ESP8266. Railway's public domain is added to `ALLOWED_HOSTS` automatically.
+   The GitHub Pages origin `https://murungiwalter.github.io` is allowed by default. If using another frontend origin, set `DJANGO_CORS_ALLOWED_ORIGINS` to the full origin including `https://`. Keep the device token private and send it only from the ESP8266. Railway's public domain is added to `ALLOWED_HOSTS` automatically.
 5. Generate a public domain for the backend service in Railway's Networking settings. The start command runs `python manage.py migrate --noinput` before Gunicorn and checks `/api/status/` for health. If you override the start command in Railway's dashboard, use:
 
    ```bash
